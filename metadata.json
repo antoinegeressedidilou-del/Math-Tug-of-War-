@@ -1,0 +1,5 @@
+{
+  "name": "Math Tug-of-War",
+  "description": "A face-to-face math duel game where players solve problems to pull the rope to their side.",
+  "requestFramePermissions": []
+}
