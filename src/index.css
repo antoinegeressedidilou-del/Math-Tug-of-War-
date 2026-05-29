@@ -1,12 +1,13 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;850;900&family=Space+Grotesk:wght@400;700&display=swap');
 
 @theme {
-  --font-sans: "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
 }
 
 :root {
-  background-color: #09090b;
+  background-color: #030712;
   color: white;
 }
 
@@ -17,19 +18,40 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Prevent scrolling on mobile */
+/* Base styles for a premium app feel */
 html, body {
   position: fixed;
   width: 100%;
   height: 100%;
 }
 
+/* Animations */
 @keyframes wave {
   0%, 100% { transform: translateY(0) rotate(0deg); }
-  25% { transform: translateY(-5px) rotate(2deg); }
-  75% { transform: translateY(5px) rotate(-2deg); }
+  25% { transform: translateY(-3px) rotate(1deg); }
+  75% { transform: translateY(3px) rotate(-1deg); }
 }
 
 .animate-wave {
-  animation: wave 2s ease-in-out infinite;
+  animation: wave 3s ease-in-out infinite;
+}
+
+/* Futuristic Cyber Grid background */
+.bg-cyber-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+.neon-glow-blue {
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+}
+
+.neon-glow-red {
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+}
+
+.neon-glow-yellow {
+  box-shadow: 0 0 25px rgba(234, 179, 8, 0.6);
 }
