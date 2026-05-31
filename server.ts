@@ -109,6 +109,31 @@ async function startServer() {
 
   app.use(express.json());
 
+  // In-memory traffic analytics store
+  const analyticsData = {
+    pageViews: 0,
+    clicksPlayNow: 0,
+    gameStartsSolo: 0,
+    gameStartsDuel: 0,
+    shares: 0,
+  };
+
+  // POST endpoint to register traffic/activity events
+  app.post("/api/analytics/track", (req, res) => {
+    const { event } = req.body;
+    if (event && event in analyticsData) {
+      analyticsData[event as keyof typeof analyticsData]++;
+      res.json({ success: true, count: analyticsData[event as keyof typeof analyticsData] });
+    } else {
+      res.status(400).json({ error: "Invalid event type" });
+    }
+  });
+
+  // GET endpoint to fetch traffic analytics summary
+  app.get("/api/analytics/stats", (req, res) => {
+    res.json(analyticsData);
+  });
+
   // API Route to fetch active PayPal Client ID Config
   app.get("/api/paypal/config", async (req, res) => {
     try {

@@ -5,8 +5,9 @@
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence, useAnimation } from 'motion/react';
-import { Flag, Trophy, RotateCcw, Play, Home, Settings, Zap, User, Bot, Info, Globe, Smartphone, Calculator, AlertCircle, ShoppingCart, CheckCircle2, XCircle, Volume2, VolumeX } from 'lucide-react';
+import { Flag, Trophy, RotateCcw, Play, Home, Settings, Zap, User, Bot, Info, Globe, Smartphone, Calculator, AlertCircle, ShoppingCart, CheckCircle2, XCircle, Volume2, VolumeX, Share, Pause } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip } from 'recharts';
 import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
 import { playButtonSound, playCorrectSound, playVictorySound, getSoundEnabled, setSoundEnabled, getVictoryEnabled, setVictoryEnabled } from './utils/audio';
 
@@ -71,6 +72,34 @@ const TRANSLATIONS = {
     thanksPlaying: "Merci d'avoir joué !",
     restartAfterQuit: "Rejouer",
     closeTabReminder: "Vous pouvez fermer cet onglet en toute sécurité quand vous le souhaitez.",
+    playNow: "JOUER MAINTENANT",
+    howToPlay: "Comment Jouer ?",
+    howToPlayDesc: "Tirez la corde vers votre camp en résolvant les calculs ! Solo contre une IA maligne ou en Duel 1v1 local sur écran partagé.",
+    benefits: "Bénéfices scientifiques du jeu",
+    benefit1Title: "⚡ Agilité Mentale",
+    benefit1Desc: "Stimule les réflexes cérébraux et accélère le calcul face aux additions, soustractions, multiplications, divisions.",
+    benefit2Title: "🧠 Concentration active",
+    benefit2Desc: "Améliore l'attention en conditions réelles et évite le spam grâce au système de pénalité anti-spam.",
+    benefit3Title: "👥 Édu-Play universel",
+    benefit3Desc: "Parfait pour l'apprentissage actif des enfants comme le renforcement de la plasticité cérébrale des adultes.",
+    share: "Partager l'application",
+    shareSuccess: "Lien de partage copié avec succès !",
+    gameDesc: "Entraînez votre calcul mental avec un défi de tir à la corde amusant. Pratiquez additions, soustractions, multiplications et divisions.",
+    levelUpProgress: "Progression de niveau",
+    levelUpReady: "PRÊT POUR MONTER ! ⚡",
+    promoteTo: "Passer au niveau supérieur :",
+    winRateLabel: "Taux de Victoire :",
+    winsLabel: "Victoires :",
+    mathLegend: "Légende Mathématique ! 👑",
+    pause: "Pause",
+    resume: "Reprendre",
+    gamePaused: "Jeu en Pause",
+    recentProgress: "Progression récente",
+    noRecentGames: "Terminez une partie pour voir vos progrès",
+    topicEasy: "Addition & Soustraction",
+    topicMedium: "Add/Sous Intermédiaire",
+    topicHard: "Calculs Mixtes (+, -, ×, ÷)",
+    topicExpert: "Quatre Opérations Avancées",
   },
   EN: {
     blocked: "BLOCKED!",
@@ -118,6 +147,34 @@ const TRANSLATIONS = {
     thanksPlaying: "Thanks for playing!",
     restartAfterQuit: "Play Again",
     closeTabReminder: "You can safely close this browser tab whenever you wish.",
+    playNow: "PLAY NOW",
+    howToPlay: "How to Play?",
+    howToPlayDesc: "Pull the rope to your side by solving math problems. Play Solo against a smart AI or Local 1v1 split-screen with a friend.",
+    benefits: "Active Brain Benefits",
+    benefit1Title: "⚡ Cognitive Speed",
+    benefit1Desc: "Stimulates structural brain reflexes and speeds up calculations under healthy positive pressure.",
+    benefit2Title: "🧠 Focused Concentration",
+    benefit2Desc: "Improves overall attention spans and discourages wild guessing through our anti-spam freeze.",
+    benefit3Title: "👥 Inclusive Learning",
+    benefit3Desc: "Excellent pedagogical resource for students learning arithmetic as well as dynamic adult sparring.",
+    share: "Share with Friends",
+    shareSuccess: "Share link copied to clipboard!",
+    gameDesc: "Train your mental math skills with a fun tug-of-war game. Practice addition, subtraction, multiplication and division.",
+    levelUpProgress: "Level Up Progress",
+    levelUpReady: "READY TO LEVEL UP! ⚡",
+    promoteTo: "Advance to:",
+    winRateLabel: "Win Rate:",
+    winsLabel: "Wins:",
+    mathLegend: "Ultimate Math Master! 👑",
+    pause: "Pause",
+    resume: "Resume",
+    gamePaused: "Game Paused",
+    recentProgress: "Recent Progress",
+    noRecentGames: "Complete a game to visualize progress",
+    topicEasy: "Addition & Subtraction",
+    topicMedium: "Intermediate Add/Sub",
+    topicHard: "Mixed Operations (+, -, ×, ÷)",
+    topicExpert: "Advanced Quick Arithmetic",
   },
   ES: {
     blocked: "¡BLOQUEADO!",
@@ -165,6 +222,34 @@ const TRANSLATIONS = {
     thanksPlaying: "¡Gracias por jugar!",
     restartAfterQuit: "Jugar de nuevo",
     closeTabReminder: "Puede cerrar esta pestaña del navegador de forma segura cuando lo desee.",
+    playNow: "JUGAR AHORA",
+    howToPlay: "¿Cómo Jugar?",
+    howToPlayDesc: "¡Tira de la cuerda hacia tu lado resolviendo cálculos! Juega en Solo contra la IA o en Duelo 1v1 local en pantalla compartida.",
+    benefits: "Beneficios de Entrenamiento Mental",
+    benefit1Title: "⚡ Rapidez Mental",
+    benefit1Desc: "Estimula los reflejos cognitivos y acelera el procesamiento de adición, sustracción, multiplicación y división.",
+    benefit2Title: "🧠 Enfoque de Precisión",
+    benefit2Desc: "Aumenta la atención sostenida bajo presión y penaliza el spam con bloqueos de seguridad.",
+    benefit3Title: "👥 Edu-Play Universal",
+    benefit3Desc: "Herramienta educativa ideal tanto para niños en la escuela como para competiciones lúdicas de adultos.",
+    share: "Compartir juego",
+    shareSuccess: "¡Enlace de compartir copiado al portapapeles!",
+    gameDesc: "Entrena tus habilidades de cálculo mental con una divertida soga de tirar. Practica suma, resta, multiplicación y división.",
+    levelUpProgress: "Progreso de nivel",
+    levelUpReady: "¡LISTO PARA SUBIR! ⚡",
+    promoteTo: "Avanzar a:",
+    winRateLabel: "Tasa de Victoria:",
+    winsLabel: "Victorias:",
+    mathLegend: "¡Leyenda matemática! 👑",
+    pause: "Pausa",
+    resume: "Reanudar",
+    gamePaused: "Juego en Pausa",
+    recentProgress: "Progreso Reciente",
+    noRecentGames: "Completa una partida para ver tu progreso",
+    topicEasy: "Suma y Resta Básica",
+    topicMedium: "Suma y Resta Intermedia",
+    topicHard: "Operaciones Mixtas (+, -, ×, ÷)",
+    topicExpert: "Aritmética Rápida Avanzada",
   },
   PT: {
     blocked: "BLOQUEADO!",
@@ -212,6 +297,34 @@ const TRANSLATIONS = {
     thanksPlaying: "Obrigado por jogar!",
     restartAfterQuit: "Jogar novamente",
     closeTabReminder: "Você pode fechar esta aba do navegador com segurança quando quiser.",
+    playNow: "JOGAR AGORA",
+    howToPlay: "Como Jogar?",
+    howToPlayDesc: "Puxe o cabo de guerra para o seu lado resolvendo as contas! Jogue Solo contra a nossa IA ou em Duelo 1v1 local no mesmo ecrã.",
+    benefits: "Benefícios Cognitivos do Jogo",
+    benefit1Title: "⚡ Agilidade de Cálculo",
+    benefit1Desc: "Ativa as sinapses neurais e acelera as operações matemáticas sob um ambiente lúdico e empolgante.",
+    benefit2Title: "🧠 Foco & Atenção",
+    benefit2Desc: "Reforça a concentração estratégica e pune cliques impulsivos com a barreira anti-spam.",
+    benefit3Title: "👥 Edu-Play para Todos",
+    benefit3Desc: "Estímulo didático perfeito para crianças treinarem aritmética e desafios recreativos para adultos.",
+    share: "Partilhar Jogo",
+    shareSuccess: "Link de partilha copiado com sucesso!",
+    gameDesc: "Treine a sua mente com um divertido jogo de cabo de guerra matemático. Pratique somas, subtrações, multiplicações e divisões.",
+    levelUpProgress: "Progresso do nível",
+    levelUpReady: "PRONTO PARA SUBIR! ⚡",
+    promoteTo: "Avançar para:",
+    winRateLabel: "Taxa de Vitória:",
+    winsLabel: "Vitórias:",
+    mathLegend: "Lenda da matemática! 👑",
+    pause: "Pausa",
+    resume: "Retomar",
+    gamePaused: "Jogo em Pausa",
+    recentProgress: "Progresso Reciente",
+    noRecentGames: "Complete uma partida para ver seu progresso",
+    topicEasy: "Soma & Subtração Básicas",
+    topicMedium: "Soma & Subtração Intermédias",
+    topicHard: "Operações Mistas (+, -, ×, ÷)",
+    topicExpert: "Aritmética Rápida Avançada",
   },
   DE: {
     blocked: "BLOCKIERT!",
@@ -225,7 +338,7 @@ const TRANSLATIONS = {
     paymentSuccess: "Zahlung erfolgreich! Vielen Dank für Ihren Kauf.",
     paymentCancel: "Zahlung abgebrochen.",
     tagline: "Das ultimative Mathe-Duell",
-    soloVsIA: "SOLO VS KI",
+    soloVsKI: "SOLO VS KI",
     duelLocal: "LOKALES DUELL (1v1)",
     unlockAll: "ALLES FREISCHALTEN",
     unlockGame: "SPIEL FREISCHALTEN",
@@ -259,6 +372,35 @@ const TRANSLATIONS = {
     thanksPlaying: "Danke fürs Spielen!",
     restartAfterQuit: "Erneut spielen",
     closeTabReminder: "Sie können diesen Browser-Tab nun sicher schließen.",
+    playNow: "JETZT SPIELEN",
+    howToPlay: "Spielanleitung?",
+    howToPlayDesc: "Ziehe das Seil auf deine Seite, indem du Rechenaufgaben löst! Spiele solo gegen die KI oder im lokalen 1v1-Duell.",
+    benefits: "Vorteile des Gehirntrainings",
+    benefit1Title: "⚡ Mentale Agilität",
+    benefit1Desc: "Schult kognitive Reaktionen und beschleunigt die Lösung algebraischer Basisschritte.",
+    benefit2Title: "🧠 Konzentration",
+    benefit2Desc: "Trainiert die Aufmerksamkeit unter gesundem Druck und verhindert wildes Raten via Spam-Schutz.",
+    benefit3Title: "👥 Edu-Play für alle",
+    benefit3Desc: "Ideale Hilfestellung für Schüler zum Rechnenlernen sowie geistig anregender Freizeitspaß für Erwachsene.",
+    share: "Spiel teilen",
+    shareSuccess: "Schnittstellen-Link in die Zwischenablage kopiert!",
+    gameDesc: "Trainiere dein Kopfrechnen mit einem unterhaltsamen Tauziehen-Spiel. Übe Addition, Subtraktion, Multiplikation und Division.",
+    levelUpProgress: "Level-Up-Fortschritt",
+    levelUpReady: "BEREIT ZUM AUFSTIEG! ⚡",
+    promoteTo: "Aufsteigen zu:",
+    winRateLabel: "Siegquote:",
+    winsLabel: "Siege:",
+    mathLegend: "Ultimativer Mathemeister! 👑",
+    soloVsIA: "SOLO VS KI",
+    pause: "Pause",
+    resume: "Fortsetzen",
+    gamePaused: "Spiel Pausiert",
+    recentProgress: "Kürzlicher Fortschritt",
+    noRecentGames: "Beende ein Spiel, um Fortschritt zu sehen",
+    topicEasy: "Addition & Subtraktion",
+    topicMedium: "Mittlere Addition/Subtraktion",
+    topicHard: "Gemischtes Rechnen (+, -, ×, ÷)",
+    topicExpert: "Schnelle Arithmetik für Profis",
   }
 };
 
@@ -303,6 +445,95 @@ class MathEngine {
 
 // --- COMPONENTS ---
 
+interface KeypadButtonProps {
+  val: string;
+  isAI?: boolean;
+  isBlocked: boolean;
+  isPaused?: boolean;
+  isBlue: boolean;
+  onPress: (val: string) => void;
+}
+
+const KeypadButton: React.FC<KeypadButtonProps> = ({ val, isAI, isBlocked, isPaused, isBlue, onPress }) => {
+  const [ripples, setRipples] = useState<{ id: number; x: number; y: number }[]>([]);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (isAI || isBlocked || isPaused) return;
+
+    if (buttonRef.current) {
+      const rect = buttonRef.current.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const newRipple = {
+        id: Date.now() + Math.random(),
+        x,
+        y
+      };
+
+      setRipples(prev => [...prev, newRipple]);
+    }
+  };
+
+  const isOK = val === "OK";
+  const isC = val === "C";
+
+  return (
+    <motion.button
+      ref={buttonRef}
+      disabled={isAI || isBlocked || isPaused}
+      whileTap={{ scale: isAI || isBlocked || isPaused ? 1 : 0.94 }}
+      onPointerDown={handlePointerDown}
+      onClick={() => {
+        if (!isAI && !isBlocked && !isPaused) {
+          onPress(val);
+        }
+      }}
+      className={`
+        aspect-square rounded-2xl text-xl font-bold transition-all flex items-center justify-center relative overflow-hidden select-none active:scale-90 touch-manipulation
+        ${(isAI || isBlocked || isPaused) ? "opacity-20 cursor-not-allowed" : "cursor-pointer"}
+        ${isOK 
+          ? "bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-[0_4px_14px_rgba(16,185,129,0.35)] hover:shadow-[0_0_15px_rgba(16,185,129,0.5)] font-black text-sm border border-emerald-400/20" 
+          : isC 
+          ? "bg-gradient-to-br from-orange-500 to-red-600 text-white shadow-[0_4px_14px_rgba(249,115,22,0.35)] hover:shadow-[0_0_15px_rgba(249,115,22,0.5)] font-black border border-orange-400/20" 
+          : `bg-white/[0.03] border border-white/10 hover:border-white/20 text-white hover:bg-white/[0.08] ${isBlue ? 'hover:shadow-[0_0_10px_rgba(59,130,246,0.25)] hover:border-blue-500/25' : 'hover:shadow-[0_0_10px_rgba(239,68,68,0.25)] hover:border-red-500/25'}`
+        }
+      `}
+    >
+      <AnimatePresence>
+        {ripples.map((ripple) => (
+          <motion.span
+            key={ripple.id}
+            initial={{ scale: 0, opacity: 0.6 }}
+            animate={{ scale: 4, opacity: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
+            onAnimationComplete={() => {
+              setRipples(prev => prev.filter(r => r.id !== ripple.id));
+            }}
+            className="absolute rounded-full pointer-events-none"
+            style={{
+              left: ripple.x - 12,
+              top: ripple.y - 12,
+              width: 24,
+              height: 24,
+              backgroundColor: isOK 
+                ? 'rgba(255, 255, 255, 0.45)' 
+                : isC 
+                ? 'rgba(255, 255, 255, 0.45)' 
+                : isBlue 
+                ? 'rgba(96, 165, 250, 0.45)' 
+                : 'rgba(248, 113, 113, 0.45)',
+            }}
+          />
+        ))}
+      </AnimatePresence>
+      <span className="relative z-10">{val}</span>
+    </motion.button>
+  );
+};
+
 interface PlayerZoneProps {
   color: string;
   isRotated?: boolean;
@@ -312,11 +543,42 @@ interface PlayerZoneProps {
   isAI?: boolean;
   isBlocked: boolean;
   lang: any;
+  isPaused?: boolean;
 }
 
-const PlayerZone: React.FC<PlayerZoneProps> = ({ color, isRotated, onAnswer, playerName, isShaking, isAI, isBlocked, lang }) => {
+const PlayerZone: React.FC<PlayerZoneProps> = ({ color, isRotated, onAnswer, playerName, isShaking, isAI, isBlocked, lang, isPaused }) => {
   const [input, setInput] = useState("");
   const controls = useAnimation();
+  const [cooldownTimeLeft, setCooldownTimeLeft] = useState(0); // Cooldown remaining in ms
+  const blockStartTime = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (isBlocked) {
+      setCooldownTimeLeft(2000);
+      blockStartTime.current = Date.now();
+      
+      let animationFrameId: number;
+      const updateCooldown = () => {
+        if (!blockStartTime.current) return;
+        const elapsed = Date.now() - blockStartTime.current;
+        const remaining = Math.max(0, 2000 - elapsed);
+        setCooldownTimeLeft(remaining);
+        
+        if (remaining > 0) {
+          animationFrameId = requestAnimationFrame(updateCooldown);
+        }
+      };
+      
+      animationFrameId = requestAnimationFrame(updateCooldown);
+      
+      return () => {
+        cancelAnimationFrame(animationFrameId);
+      };
+    } else {
+      setCooldownTimeLeft(0);
+      blockStartTime.current = null;
+    }
+  }, [isBlocked]);
 
   useEffect(() => {
     if (isShaking) {
@@ -329,7 +591,7 @@ const PlayerZone: React.FC<PlayerZoneProps> = ({ color, isRotated, onAnswer, pla
   }, [isShaking, controls]);
 
   const handleKey = (key: string) => {
-    if (isAI || isBlocked) return;
+    if (isAI || isBlocked || isPaused) return;
     
     // Play sound on button press
     playButtonSound();
@@ -377,19 +639,19 @@ const PlayerZone: React.FC<PlayerZoneProps> = ({ color, isRotated, onAnswer, pla
         {isBlocked && (
           <motion.div 
             initial={{ opacity: 0, backdropFilter: "blur(0px)" }}
-            animate={{ opacity: 1, backdropFilter: "blur(8px)" }}
+            animate={{ opacity: 1, backdropFilter: "blur(3px)" }}
             exit={{ opacity: 0, backdropFilter: "blur(0px)" }}
-            className="absolute inset-0 bg-black/85 z-55 flex flex-col items-center justify-center pointer-events-none"
+            className="absolute inset-0 bg-black/60 z-20 flex flex-col items-center justify-start pt-16 pointer-events-none"
           >
             <motion.div
               initial={{ scale: 0.7, rotate: -10 }}
               animate={{ scale: 1, rotate: 0 }}
               transition={{ type: "spring", damping: 12 }}
-              className="flex flex-col items-center"
+              className="flex flex-col items-center select-none"
             >
-              <AlertCircle className="text-red-500 mb-3 drop-shadow-[0_0_15px_rgba(239,68,68,0.6)] animate-bounce" size={54} />
-              <span className="text-white font-black text-3xl uppercase tracking-tighter drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">{lang.blocked}</span>
-              <span className="text-red-400 font-bold text-xs uppercase tracking-widest mt-1.5">{lang.antiSpam}</span>
+              <AlertCircle className="text-red-500 mb-2 drop-shadow-[0_0_15px_rgba(239,68,68,0.6)] animate-bounce" size={42} />
+              <span className="text-white font-black text-2xl uppercase tracking-tighter drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">{lang.blocked}</span>
+              <span className="text-red-400 font-bold text-[10px] uppercase tracking-widest mt-1">{lang.antiSpam}</span>
             </motion.div>
           </motion.div>
         )}
@@ -410,31 +672,94 @@ const PlayerZone: React.FC<PlayerZoneProps> = ({ color, isRotated, onAnswer, pla
         </span>
       </div>
 
-      <div className="grid grid-cols-3 gap-3 w-full max-w-[280px] z-10">
-        {keys.map((key) => {
-          const isOK = key === "OK";
-          const isC = key === "C";
-          return (
-            <motion.button
-              key={key}
-              disabled={isAI || isBlocked}
-              whileTap={{ scale: isAI || isBlocked ? 1 : 0.92 }}
-              onClick={() => handleKey(key)}
-              className={`
-                aspect-square rounded-2xl text-xl font-bold transition-all flex items-center justify-center relative overflow-hidden select-none active:scale-90
-                ${(isAI || isBlocked) ? "opacity-20 cursor-not-allowed" : "cursor-pointer"}
-                ${isOK 
-                  ? "bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-[0_4px_14px_rgba(16,185,129,0.35)] hover:shadow-[0_0_15px_rgba(16,185,129,0.5)] font-black text-sm border border-emerald-400/20" 
-                  : isC 
-                  ? "bg-gradient-to-br from-orange-500 to-red-600 text-white shadow-[0_4px_14px_rgba(249,115,22,0.35)] hover:shadow-[0_0_15px_rgba(249,115,22,0.5)] font-black border border-orange-400/20" 
-                  : `bg-white/[0.03] border border-white/10 hover:border-white/20 text-white hover:bg-white/[0.08] ${isBlue ? 'hover:shadow-[0_0_10px_rgba(59,130,246,0.25)] hover:border-blue-500/25' : 'hover:shadow-[0_0_10px_rgba(239,68,68,0.25)] hover:border-red-500/25'}`
-                }
-              `}
+      {/* Keypad Container with high Z-index to render cleanly in high contrast above the blurred backdrop */}
+      <div className="relative w-full max-w-[280px] z-30 p-1">
+        {/* Glowing visual border animation indicating active penalty cooldown */}
+        {isBlocked && cooldownTimeLeft > 0 && (
+          <div className="absolute inset-0 rounded-[28px] border-2 border-red-500/40 animate-pulse pointer-events-none" />
+        )}
+
+        <div className="grid grid-cols-3 gap-3 w-full">
+          {keys.map((key) => {
+            return (
+              <KeypadButton
+                key={key}
+                val={key}
+                isAI={isAI}
+                isBlocked={isBlocked}
+                isPaused={isPaused}
+                isBlue={isBlue}
+                onPress={handleKey}
+              />
+            );
+          })}
+        </div>
+
+        {/* Keypad Cooldown Overlay */}
+        <AnimatePresence>
+          {isBlocked && cooldownTimeLeft > 0 && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              transition={{ duration: 0.2 }}
+              className="absolute inset-0 rounded-[24px] bg-zinc-950/90 backdrop-blur-sm border border-red-500/25 flex flex-col items-center justify-center pointer-events-none select-none"
             >
-              {key}
-            </motion.button>
-          );
-        })}
+              {/* Radial circular progress loader displaying exact seconds left */}
+              <div className="relative flex items-center justify-center w-20 h-20">
+                <svg className="absolute inset-0 w-20 h-20 -rotate-90">
+                  {/* Outer circle track */}
+                  <circle
+                    cx="40"
+                    cy="40"
+                    r="34"
+                    className="stroke-white/5 fill-none"
+                    strokeWidth="4"
+                  />
+                  {/* Actively shrinking progress ring */}
+                  <circle
+                    cx="40"
+                    cy="40"
+                    r="34"
+                    className="stroke-red-500 fill-none drop-shadow-[0_0_10px_rgba(239,68,68,0.55)]"
+                    strokeWidth="4"
+                    strokeDasharray={2 * Math.PI * 34}
+                    strokeDashoffset={2 * Math.PI * 34 * (1 - cooldownTimeLeft / 2000)}
+                    strokeLinecap="round"
+                  />
+                </svg>
+
+                {/* Counter clock label */}
+                <div className="flex flex-col items-center justify-center z-10">
+                  <span className="text-lg font-black font-mono tracking-tight text-white tabular-nums drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
+                    {(cooldownTimeLeft / 1000).toFixed(2)}
+                  </span>
+                  <span className="text-[7.5px] font-black uppercase tracking-widest text-red-400">
+                    SEC
+                  </span>
+                </div>
+              </div>
+
+              {/* Progress Bar under clock */}
+              <div className="mt-3.5 flex flex-col items-center w-full px-12">
+                <div className="flex items-center gap-1 justify-center mb-1">
+                  <Zap size={10} className="text-red-400 animate-pulse" />
+                  <span className="text-[9px] font-black uppercase tracking-widest text-zinc-300">
+                    {lang.antiSpam}
+                  </span>
+                </div>
+                <div className="w-full h-1 bg-white/10 rounded-full overflow-hidden">
+                  <div 
+                    className="h-full bg-gradient-to-r from-red-500 to-rose-600 transition-all duration-75"
+                    style={{
+                      width: `${(cooldownTimeLeft / 2000) * 100}%`
+                    }}
+                  />
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </motion.div>
   );
@@ -474,6 +799,62 @@ export default function App() {
   const [soundOn, setSoundOn] = useState(() => getSoundEnabled());
   const [victorySoundOn, setVictorySoundOn] = useState(() => getVictoryEnabled());
   const [showQuitConfirm, setShowQuitConfirm] = useState(false);
+  const [showCopyBanner, setShowCopyBanner] = useState(false);
+  const [analyticsStats, setAnalyticsStats] = useState<any>(null);
+  const [isPaused, setIsPaused] = useState(false);
+  const [gameTime, setGameTime] = useState(0);
+
+  // Helper to trigger backend event logs
+  const trackEvent = useCallback((event: string) => {
+    fetch("/api/analytics/track", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ event })
+    })
+    .then(res => res.json())
+    .catch(() => {});
+  }, []);
+
+  // Helper to fetch backend analytics stats
+  const loadAnalyticsStats = useCallback(() => {
+    fetch("/api/analytics/stats")
+      .then(res => res.json())
+      .then(data => setAnalyticsStats(data))
+      .catch(() => {});
+  }, []);
+
+  // Track page views on session launch
+  useEffect(() => {
+    trackEvent("pageViews");
+  }, [trackEvent]);
+
+  // Game timer loop that pauses when the game is paused or is not playing
+  useEffect(() => {
+     let interval: any = null;
+     if (gameState === 'PLAYING' && !isPaused) {
+       interval = setInterval(() => {
+         setGameTime(prev => prev + 1);
+       }, 1000);
+     } else if (gameState !== 'PLAYING') {
+       setGameTime(0);
+     }
+     return () => {
+       if (interval) clearInterval(interval);
+     };
+  }, [gameState, isPaused]);
+
+  const formatTime = (secs: number) => {
+    const mins = Math.floor(secs / 60);
+    const remaining = secs % 60;
+    return `${mins.toString().padStart(2, '0')}:${remaining.toString().padStart(2, '0')}`;
+  };
+
+  // Reactive fetch to pull fresh analytics whenever settings is viewed
+  useEffect(() => {
+    if (showSettings) {
+      loadAnalyticsStats();
+    }
+  }, [showSettings, loadAnalyticsStats]);
   
   const toggleSound = () => {
     const nextVal = !soundOn;
@@ -492,8 +873,87 @@ export default function App() {
       setTimeout(() => playButtonSound(), 10);
     }
   };
+
+  const handleShare = () => {
+    const shareUrl = window.location.href.split('?')[0];
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(shareUrl)
+        .then(() => {
+          playCorrectSound();
+          setShowCopyBanner(true);
+          trackEvent('shares');
+          setTimeout(() => setShowCopyBanner(false), 3000);
+          if (navigator.vibrate) navigator.vibrate([40, 10, 40]);
+        })
+        .catch(() => {
+          const input = document.createElement('input');
+          input.value = shareUrl;
+          document.body.appendChild(input);
+          input.select();
+          document.execCommand('copy');
+          document.body.removeChild(input);
+          playCorrectSound();
+          setShowCopyBanner(true);
+          trackEvent('shares');
+          setTimeout(() => setShowCopyBanner(false), 3000);
+        });
+    } else {
+      const input = document.createElement('input');
+      input.value = shareUrl;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand('copy');
+      document.body.removeChild(input);
+      playCorrectSound();
+      setShowCopyBanner(true);
+      trackEvent('shares');
+      setTimeout(() => setShowCopyBanner(false), 3000);
+    }
+  };
   
   const t = TRANSLATIONS[language];
+
+  const getDifficultyProgression = (diffVal: number) => {
+    const statsForSelected = difficultyHistory[diffVal] || { wins: 0, total: 0 };
+    const winRate = statsForSelected.total > 0 ? Math.round((statsForSelected.wins / statsForSelected.total) * 100) : 0;
+    
+    let targetWins = 3;
+    let nextLevelVal: number | null = 4;
+    let nextName = t.levelMedium?.split(" ")[0] || "Medium";
+    let minRate = 60;
+
+    if (diffVal === 4) {
+      targetWins = 4;
+      nextLevelVal = 7;
+      nextName = t.levelHard?.split(" ")[0] || "Hard";
+      minRate = 65;
+    } else if (diffVal === 7) {
+      targetWins = 5;
+      nextLevelVal = 10;
+      nextName = t.levelExpert?.split(" ")[0] || "Expert";
+      minRate = 70;
+    } else if (diffVal === 10) {
+      targetWins = 10;
+      nextLevelVal = null;
+      nextName = "";
+      minRate = 80;
+    }
+
+    const winsProgress = Math.min(100, Math.round((statsForSelected.wins / targetWins) * 100));
+    const isReady = statsForSelected.wins >= targetWins && winRate >= minRate;
+
+    return {
+      wins: statsForSelected.wins,
+      total: statsForSelected.total,
+      winRate,
+      targetWins,
+      minRate,
+      nextLevelVal,
+      nextName,
+      winsProgress,
+      isReady
+    };
+  };
 
   // Save language preference
   useEffect(() => {
@@ -539,6 +999,74 @@ export default function App() {
     return saved ? parseInt(saved, 10) : 0;
   });
 
+  const [recentGames, setRecentGames] = useState<{
+    id: number;
+    correctAnswers: number;
+    totalQuestions: number;
+    won: boolean;
+    timestamp: string;
+  }[]>(() => {
+    const saved = localStorage.getItem('tug_of_war_recent_games');
+    if (saved) {
+      try {
+        return JSON.parse(saved);
+      } catch (e) {
+        return [];
+      }
+    }
+    return [
+      { id: 1, correctAnswers: 2, totalQuestions: 4, won: true, timestamp: "G1" },
+      { id: 2, correctAnswers: 4, totalQuestions: 6, won: false, timestamp: "G2" },
+      { id: 3, correctAnswers: 3, totalQuestions: 5, won: true, timestamp: "G3" },
+      { id: 4, correctAnswers: 6, totalQuestions: 8, won: true, timestamp: "G4" },
+      { id: 5, correctAnswers: 8, totalQuestions: 10, won: true, timestamp: "G5" },
+    ];
+  });
+
+  // Difficulty history for leveling up based on win rate
+  const [difficultyHistory, setDifficultyHistory] = useState<{
+    [key: number]: { wins: number; total: number };
+  }>(() => {
+    const saved = localStorage.getItem('tug_of_war_diff_history');
+    if (saved) {
+      try {
+        return JSON.parse(saved);
+      } catch (e) {}
+    }
+    return {
+      2: { wins: 0, total: 0 },
+      4: { wins: 0, total: 0 },
+      7: { wins: 0, total: 0 },
+      10: { wins: 0, total: 0 },
+    };
+  });
+
+  const recordGameResult = (playerWon: boolean) => {
+    setDifficultyHistory(prev => {
+      const currentStats = prev[difficulty] || { wins: 0, total: 0 };
+      const updatedStats = {
+        wins: currentStats.wins + (playerWon ? 1 : 0),
+        total: currentStats.total + 1
+      };
+      const nextHistory = { ...prev, [difficulty]: updatedStats };
+      localStorage.setItem('tug_of_war_diff_history', JSON.stringify(nextHistory));
+      return nextHistory;
+    });
+
+    setRecentGames(prev => {
+      const newGame = {
+        id: Date.now(),
+        correctAnswers: stats.correctAnswers,
+        totalQuestions: stats.totalQuestions,
+        won: playerWon,
+        timestamp: `G${prev.length + 1}`
+      };
+      const nextRecent = [...prev, newGame].slice(-5);
+      localStorage.setItem('tug_of_war_recent_games', JSON.stringify(nextRecent));
+      return nextRecent;
+    });
+  };
+
   // Check orientation and payment status from URL
   useEffect(() => {
     const checkOrientation = () => {
@@ -561,17 +1089,11 @@ export default function App() {
     return () => window.removeEventListener('resize', checkOrientation);
   }, []);
 
-  // Splash Screen Timer
-  useEffect(() => {
-    if (gameState === 'SPLASH') {
-      const timer = setTimeout(() => setGameState('MENU'), 3000);
-      return () => clearTimeout(timer);
-    }
-  }, [gameState]);
+  // Splash Screen is now an interactive homepage, no auto timer is needed
 
   // AI Logic
   useEffect(() => {
-    if (gameState === 'PLAYING' && gameMode === 'SOLO' && !redBlocked) {
+    if (gameState === 'PLAYING' && gameMode === 'SOLO' && !redBlocked && !isPaused) {
       const getAIDelay = () => {
         if (difficulty <= 3) return 5000 + Math.random() * 3000;
         if (difficulty <= 7) return 3000 + Math.random() * 2000;
@@ -589,7 +1111,7 @@ export default function App() {
 
       return () => clearTimeout(aiTimer);
     }
-  }, [gameState, gameMode, currentQuestion, difficulty, redBlocked]);
+  }, [gameState, gameMode, currentQuestion, difficulty, redBlocked, isPaused]);
 
   const startGame = (diff: number, mode: GameMode) => {
     setDifficulty(diff);
@@ -599,6 +1121,8 @@ export default function App() {
     setWinner(null);
     setBlueBlocked(false);
     setRedBlocked(false);
+    setIsPaused(false);
+    setGameTime(0);
     setStats({
       totalQuestions: 0,
       correctAnswers: 0,
@@ -614,6 +1138,7 @@ export default function App() {
   };
 
   const handleAnswer = useCallback((val: number, isBlue: boolean) => {
+    if (isPaused) return;
     if (isBlue && blueBlocked) return;
     if (!isBlue && redBlocked) return;
 
@@ -659,11 +1184,13 @@ export default function App() {
         setGameState('GAMEOVER');
         confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }, colors: ['#3b82f6', '#ffffff'] });
         playVictorySound();
+        recordGameResult(true);
       } else if (newPos >= 0.9) {
         setWinner('RED');
         setGameState('GAMEOVER');
         confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }, colors: ['#ef4444', '#ffffff'] });
         playVictorySound();
+        recordGameResult(false);
       }
     } else {
       if (isBlue) {
@@ -683,7 +1210,7 @@ export default function App() {
       }
       if (navigator.vibrate) navigator.vibrate(500);
     }
-  }, [currentQuestion, ropePosition, difficulty, blueBlocked, redBlocked, gameMode]);
+  }, [currentQuestion, ropePosition, difficulty, blueBlocked, redBlocked, gameMode, isPaused]);
 
   return (
     <div className="h-screen w-screen overflow-hidden bg-zinc-950 font-sans text-white select-none">
@@ -717,43 +1244,243 @@ export default function App() {
             <button onClick={() => { playButtonSound(); setPaymentStatus(null); }} className="ml-2 opacity-50 hover:opacity-100">×</button>
           </motion.div>
         )}
+
+        {showCopyBanner && (
+          <motion.div 
+            key="share-status"
+            initial={{ y: -100, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: -100, opacity: 0 }}
+            className="fixed top-4 left-1/2 -translate-x-1/2 z-[160] px-6 py-3 rounded-full flex items-center gap-3 shadow-2xl border bg-emerald-500/20 border-emerald-500 text-emerald-400 backdrop-blur-md"
+          >
+            <CheckCircle2 size={20} className="text-emerald-400" />
+            <span className="font-extrabold uppercase tracking-tighter sm:text-sm text-xs">
+              {t.shareSuccess}
+            </span>
+          </motion.div>
+        )}
+
+        {isPaused && (
+          <motion.div
+            key="pause-modal"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[150] bg-black/85 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center"
+          >
+            <motion.div
+              initial={{ scale: 0.9, y: 20 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.9, y: 20 }}
+              transition={{ type: "spring", damping: 15 }}
+              className="bg-zinc-950 border border-yellow-500/25 p-8 rounded-3xl max-w-sm w-full shadow-[0_0_50px_rgba(234,179,8,0.15)] flex flex-col items-center relative overflow-hidden"
+            >
+              <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-yellow-400 to-transparent" />
+              
+              <div className="bg-yellow-400/10 p-4 rounded-full text-yellow-500 mb-5 relative">
+                <Pause size={48} className="animate-pulse" />
+              </div>
+              
+              <h3 className="text-3xl font-black italic uppercase tracking-tighter text-white mb-2">
+                {t.gamePaused}
+              </h3>
+              
+              <p className="text-xs text-white/60 uppercase tracking-widest font-extrabold mb-4 flex items-center gap-1.5 bg-white/5 px-3.5 py-1.5 rounded-full border border-white/5">
+                <span>⏱️</span>
+                <span>{formatTime(gameTime)}</span>
+              </p>
+
+              <p className="text-sm text-zinc-400 mb-8 max-w-xs leading-relaxed">
+                {language === 'FR' ? "La partie est suspendue. Préparez vos calculs !" :
+                 language === 'DE' ? "Das Spiel ist pausiert. Bereiten Sie Ihre Berechnungen vor!" :
+                 language === 'ES' ? "El juego está en pausa. ¡Prepara tus cálculos!" :
+                 language === 'PT' ? "O jogo está pausado. Prepare as suas capacidades mentais!" :
+                 "The match is temporarily suspended. Prepare your mental arithmetic!"}
+              </p>
+
+              <div className="flex flex-col gap-3 w-full">
+                <button
+                  onClick={() => {
+                    playButtonSound();
+                    setIsPaused(false);
+                  }}
+                  className="w-full bg-gradient-to-r from-yellow-400 to-amber-500 hover:brightness-110 active:scale-95 text-zinc-950 font-black text-xs uppercase tracking-widest py-3.5 px-6 rounded-2xl transition-all shadow-[0_0_24px_rgba(234,179,8,0.25)] flex items-center justify-center gap-2 cursor-pointer hover:scale-[1.02]"
+                >
+                  <Play size={14} fill="currentColor" />
+                  <span>{t.resume}</span>
+                </button>
+
+                <button
+                  onClick={() => {
+                    playButtonSound();
+                    setIsPaused(false);
+                    setGameState('MENU');
+                  }}
+                  className="w-full bg-white/5 hover:bg-white/10 active:scale-95 border border-white/10 hover:border-white/20 text-white font-extrabold text-xs uppercase tracking-widest py-3.5 px-6 rounded-2xl transition-all flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <XCircle size={14} className="text-red-500" />
+                  <span>{t.quitApp}</span>
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+
         {gameState === 'SPLASH' && (
           <motion.div 
             key="splash"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="h-full w-full flex flex-col items-center justify-center bg-gradient-to-tr from-[#020617] via-[#030712] to-[#110c1f] relative overflow-hidden bg-cyber-grid"
+            className="h-full w-full overflow-y-auto bg-gradient-to-tr from-[#020617] via-[#030712] to-[#110c1f] relative bg-cyber-grid py-8 px-4 flex flex-col items-center"
           >
             {/* Ambient glowing radial light */}
-            <div className="absolute w-[40rem] h-[40rem] rounded-full bg-yellow-500/5 filter blur-[150px] -z-10 animate-pulse" />
+            <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[40rem] h-[40rem] rounded-full bg-yellow-500/[0.03] filter blur-[150px] -z-10 animate-pulse pointer-events-none" />
             
-            {/* Spinning decorative math symbols */}
-            <div className="absolute top-1/4 left-1/4 opacity-10 text-6xl font-black select-none pointer-events-none text-white font-display rotate-12">+</div>
-            <div className="absolute bottom-1/4 right-1/4 opacity-10 text-6xl font-black select-none pointer-events-none text-white font-display -rotate-12">÷</div>
-            <div className="absolute top-1/3 right-1/5 opacity-10 text-5xl font-black select-none pointer-events-none text-white font-display rotate-45">×</div>
-            <div className="absolute bottom-1/3 left-1/5 opacity-10 text-5xl font-black select-none pointer-events-none text-white font-display -rotate-6">-</div>
+            {/* Page Header / Lang Selection */}
+            <div className="w-full max-w-4xl flex justify-between items-center mb-8 px-4 z-20">
+              <div className="flex items-center gap-2">
+                <Calculator size={18} className="text-yellow-400" />
+                <span className="text-[10px] uppercase tracking-widest font-extrabold text-white/50">Tug of War mental Arena</span>
+              </div>
+              <button 
+                onClick={() => {
+                  playButtonSound();
+                  setShowSettings(true);
+                  if (navigator.vibrate) navigator.vibrate(20);
+                }}
+                className="p-2.5 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-white rounded-full transition-all flex items-center gap-2 font-extrabold text-xs uppercase tracking-widest cursor-pointer backdrop-blur-md shadow-lg"
+              >
+                <Globe size={14} className="text-yellow-400 animate-pulse" />
+                <span>{language}</span>
+              </button>
+            </div>
 
-            <motion.div className="relative mb-6 animate-wave">
-              <Calculator size={110} className="text-yellow-400 filter drop-shadow-[0_0_20px_rgba(234,179,8,0.4)]" />
-              <motion.div 
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-36 h-2 bg-yellow-400/35 blur-xl"
-                animate={{ scaleX: [1, 1.6, 1] }}
-                transition={{ repeat: Infinity, duration: 2 }}
-              />
-            </motion.div>
-            
-            <h1 className="text-5xl font-black italic tracking-tighter uppercase font-display select-none">
-              MATH <span className="text-yellow-400 text-6xl block sm:inline drop-shadow-[0_0_15px_rgba(234,179,8,0.3)]">TUG-OF-WAR</span>
-            </h1>
-            
-            <div className="mt-10 w-52 h-1.5 bg-white/5 border border-white/15 rounded-full overflow-hidden p-[1px]">
-              <motion.div 
-                className="h-full bg-gradient-to-r from-yellow-500 to-amber-300 rounded-full"
-                initial={{ width: 0 }}
-                animate={{ width: "100%" }}
-                transition={{ duration: 2.6, ease: "easeInOut" }}
-              />
+            {/* Main Center Card/Section */}
+            <div className="w-full max-w-3xl flex flex-col items-center text-center z-10 mb-12">
+              <motion.div className="relative mb-6 animate-wave">
+                <Calculator size={96} className="text-yellow-400 filter drop-shadow-[0_0_20px_rgba(234,179,8,0.4)]" />
+                <motion.div 
+                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-36 h-2 bg-yellow-400/35 blur-xl pointer-events-none"
+                  animate={{ scaleX: [1, 1.6, 1] }}
+                  transition={{ repeat: Infinity, duration: 2 }}
+                />
+              </motion.div>
+              
+              <h1 className="text-4xl sm:text-6xl font-black italic tracking-tighter uppercase font-display select-none">
+                MATH <span className="text-yellow-400 block sm:inline drop-shadow-[0_0_15px_rgba(234,179,8,0.3)]">TUG-OF-WAR</span>
+              </h1>
+              
+              <p className="text-sm sm:text-base text-white/75 mt-4 max-w-xl leading-relaxed balance font-medium">
+                {t.gameDesc}
+              </p>
+
+              {/* Action Buttons Hub */}
+              <div className="flex flex-col sm:flex-row gap-4 mt-8 w-full max-w-sm px-4">
+                <button
+                  onClick={() => {
+                    playButtonSound();
+                    trackEvent('clicksPlayNow');
+                    setGameState('MENU');
+                  }}
+                  className="flex-1 bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 hover:brightness-110 active:scale-95 text-zinc-950 font-black text-sm uppercase tracking-widest py-3.5 px-6 rounded-2xl transition-all shadow-[0_0_24px_rgba(234,179,8,0.25)] flex items-center justify-center gap-2 cursor-pointer hover:scale-105"
+                >
+                  <Play size={16} fill="currentColor" />
+                  {t.playNow}
+                </button>
+
+                <button
+                  onClick={handleShare}
+                  className="bg-white/5 hover:bg-white/10 active:scale-95 border border-white/10 hover:border-white/20 text-white font-extrabold text-xs uppercase tracking-widest py-3.5 px-6 rounded-2xl transition-all flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <Share size={14} />
+                  {t.share}
+                </button>
+              </div>
+            </div>
+
+            {/* How to Play Section */}
+            <div className="w-full max-w-4xl z-10 px-4 mb-12">
+              <h2 className="text-xl font-black italic tracking-tighter uppercase mb-6 flex items-center gap-2 border-b border-white/5 pb-2">
+                <Info size={18} className="text-yellow-400" />
+                {t.howToPlay}
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="bg-gradient-to-br from-orange-500/5 to-orange-500/10 border border-orange-500/15 p-6 rounded-3xl backdrop-blur-md flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="bg-orange-500/25 p-2 rounded-xl text-orange-400">
+                        <Bot size={22} />
+                      </div>
+                      <h3 className="text-base font-extrabold uppercase tracking-widest">{t.soloVsIA || (language === 'DE' ? "SOLO VS KI" : "SOLO VS AI")}</h3>
+                    </div>
+                    <p className="text-xs text-white/70 leading-relaxed">
+                      {t.howToPlayDesc}
+                    </p>
+                  </div>
+                  <div className="mt-6 flex gap-2 text-[9px] uppercase tracking-widest font-black text-white/30 border-t border-white/5 pt-3">
+                    <span>• {t.levelEasy?.split(" ")[0] || "Easy"}</span>
+                    <span>• {t.levelMedium?.split(" ")[0] || "Medium"}</span>
+                    <span>• {t.levelHard?.split(" ")[0] || "Hard"}</span>
+                    <span>• {t.levelExpert?.split(" ")[0] || "Expert"}</span>
+                  </div>
+                </div>
+
+                <div className="bg-gradient-to-br from-emerald-500/5 to-emerald-500/10 border border-emerald-500/15 p-6 rounded-3xl backdrop-blur-md flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="bg-emerald-500/25 p-2 rounded-xl text-emerald-400">
+                        <User size={22} />
+                      </div>
+                      <h3 className="text-base font-extrabold uppercase tracking-widest">{t.duelLocal || "LOCAL DUEL"}</h3>
+                    </div>
+                    <p className="text-xs text-white/70 leading-relaxed">
+                      {language === 'FR' ? "Affrontez un ami en 1v1 sur le même écran ! Le plus rapide à soumettre la bonne réponse tire la corde vers son camp." :
+                       language === 'ES' ? "¡Enfréntate a un amigo en pantalla dividida! El más rápido en responder correctamente jala de la cuerda." :
+                       language === 'PT' ? "Desafie um amigo em 1v1 no mesmo ecrã! O mais rápido a submeter a resposta correta puxa a corda." :
+                       language === 'DE' ? "Tritt im Duell auf geteiltem Bildschirm an! Wer die Rechenaufgabe schneller richtig löst, zieht das Seil." :
+                       "Challenge a friend in local multiplayer! The fastest one to solve and submit the correct math answer pulls the rope."}
+                    </p>
+                  </div>
+                  <div className="mt-6 text-[9px] uppercase tracking-widest font-black text-emerald-400 animate-pulse flex items-center gap-1.5 border-t border-white/5 pt-3">
+                    <Smartphone size={10} />
+                    <span>Dual Split Keyboard</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Scientific Cognitive Benefits Section */}
+            <div className="w-full max-w-4xl z-10 px-4 mb-16">
+              <h2 className="text-xl font-black italic tracking-tighter uppercase mb-6 flex items-center gap-2 border-b border-white/5 pb-2">
+                <Zap size={18} className="text-yellow-400" />
+                {t.benefits}
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="bg-white/[0.02] border border-white/10 p-5 rounded-2xl flex flex-col gap-3">
+                  <div className="text-xl">{t.benefit1Title.split(" ")[0]}</div>
+                  <h3 className="font-extrabold text-xs uppercase tracking-widest text-white">{t.benefit1Title}</h3>
+                  <p className="text-[11px] text-white/60 leading-relaxed">{t.benefit1Desc}</p>
+                </div>
+
+                <div className="bg-white/[0.02] border border-white/10 p-5 rounded-2xl flex flex-col gap-3">
+                  <div className="text-xl">{t.benefit2Title.split(" ")[0]}</div>
+                  <h3 className="font-extrabold text-xs uppercase tracking-widest text-white">{t.benefit2Title}</h3>
+                  <p className="text-[11px] text-white/60 leading-relaxed">{t.benefit2Desc}</p>
+                </div>
+
+                <div className="bg-white/[0.02] border border-white/10 p-5 rounded-2xl flex flex-col gap-3">
+                  <div className="text-xl">{t.benefit3Title.split(" ")[0]}</div>
+                  <h3 className="font-extrabold text-xs uppercase tracking-widest text-white">{t.benefit3Title}</h3>
+                  <p className="text-[11px] text-white/60 leading-relaxed">{t.benefit3Desc}</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Subtle Footer credit and support badge */}
+            <div className="w-full max-w-4xl text-center border-t border-white/5 pt-6 text-[9px] uppercase tracking-widest text-white/30 z-10 flex flex-col sm:flex-row items-center justify-between gap-4 px-4 pb-12">
+              <span>Scientific Brain Training Platform</span>
+              <span>© Math Tug-of-War. All Rights Reserved.</span>
             </div>
           </motion.div>
         )}
@@ -849,12 +1576,110 @@ export default function App() {
                   );
                 })}
               </div>
+
+              {/* Math Topics Syllabus Progression Guide */}
+              <div className="mt-3.5 pt-3 border-t border-white/5 text-left flex flex-col gap-1.5">
+                <div className="text-[10px] font-extrabold uppercase tracking-widest text-zinc-400 flex items-center gap-1 leading-none select-none">
+                  <span>🎓</span>
+                  <span>Math Syllabus</span>
+                </div>
+                <div className="grid grid-cols-2 gap-2 mt-1">
+                  {[
+                    { val: 2, label: t.levelEasy.split(" ")[0], topic: t.topicEasy, bg: "bg-emerald-500/10 border-emerald-500/20 text-emerald-400", activeBg: "bg-emerald-500 text-zinc-950 shadow-[0_0_10px_rgba(16,185,129,0.25)] border-emerald-400" },
+                    { val: 4, label: t.levelMedium.split(" ")[0], topic: t.topicMedium, bg: "bg-blue-500/10 border-blue-500/20 text-blue-400", activeBg: "bg-blue-500 text-zinc-950 shadow-[0_0_10px_rgba(59,130,246,0.25)] border-blue-400" },
+                    { val: 7, label: t.levelHard.split(" ")[0], topic: t.topicHard, bg: "bg-orange-500/10 border-orange-500/20 text-orange-400", activeBg: "bg-orange-500 text-zinc-950 shadow-[0_0_10px_rgba(249,115,22,0.25)] border-orange-400" },
+                    { val: 10, label: t.levelExpert.split(" ")[0], topic: t.topicExpert, bg: "bg-rose-500/10 border-rose-500/20 text-rose-400", activeBg: "bg-rose-500 text-zinc-950 shadow-[0_0_10px_rgba(244,63,94,0.25)] border-rose-400" },
+                  ].map((item) => {
+                    const isActive = selectedDifficulty === item.val;
+                    const isLocked = item.val === 10 && !isUnlocked;
+                    return (
+                      <div 
+                        key={item.val} 
+                        onClick={() => {
+                          playButtonSound();
+                          if (isLocked) {
+                            setShowPaymentModal(true);
+                            return;
+                          }
+                          setSelectedDifficulty(item.val);
+                        }}
+                        className={`p-1.5 rounded-xl border text-[9px] cursor-pointer transition-all flex flex-col justify-center relative select-none hover:scale-[1.02] active:scale-95 ${
+                          isActive 
+                            ? item.activeBg + ' scale-102 font-bold' 
+                            : 'bg-white/[0.01] border-white/5 text-zinc-400 hover:border-white/10'
+                        }`}
+                      >
+                        <div className="flex justify-between items-center font-black uppercase tracking-wider text-[8px] opacity-75">
+                          <span>{item.label}</span>
+                          {isLocked && <span className="text-[7px]">🔒</span>}
+                        </div>
+                        <span className={`font-extrabold mt-0.5 truncate leading-tight ${isActive ? 'text-zinc-950' : 'text-white'}`}>
+                          {item.topic}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Unique Math Level-up Dynamic Progress Dashboard */}
+              {(() => {
+                const prog = getDifficultyProgression(selectedDifficulty);
+                return (
+                  <div className="mt-4 pt-3.5 border-t border-white/5 flex flex-col gap-2.5 text-left">
+                    <div className="flex justify-between items-center text-[10px] uppercase tracking-widest font-extrabold text-white/50">
+                      <span>{t.levelUpProgress}</span>
+                      <span className="text-yellow-400 font-black">{prog.wins} / {prog.targetWins} {t.winsLabel}</span>
+                    </div>
+
+                    <div className="w-full h-2 bg-black/40 rounded-full overflow-hidden border border-white/5 relative">
+                      <motion.div 
+                        initial={{ width: 0 }}
+                        animate={{ width: `${prog.winsProgress}%` }}
+                        transition={{ duration: 0.5, ease: "easeOut" }}
+                        className={`h-full rounded-full ${prog.isReady ? 'bg-gradient-to-r from-emerald-450 to-green-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.5)]' : 'bg-gradient-to-r from-yellow-400 to-amber-500'}`}
+                      />
+                    </div>
+
+                    <div className="flex justify-between items-center text-[10px] font-bold text-white/40 uppercase tracking-wider">
+                      <span>
+                        {t.winRateLabel} <span className={prog.winRate >= prog.minRate ? 'text-emerald-400' : 'text-yellow-400/85'}>{prog.winRate}%</span>
+                        <span className="text-[9px] lowercase font-normal ml-1">({t.winsLabel.toLowerCase()}: {prog.wins}/{prog.total})</span>
+                      </span>
+                      <span>Min: {prog.minRate}%</span>
+                    </div>
+
+                    {prog.isReady && prog.nextLevelVal && (
+                      <button
+                        onClick={() => {
+                          playCorrectSound();
+                          setSelectedDifficulty(prog.nextLevelVal);
+                          if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+                        }}
+                        className="mt-1.5 w-full bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-zinc-950 font-black text-[10px] uppercase tracking-wider py-2 px-3 rounded-xl transition-all shadow-[0_0_15px_rgba(16,185,129,0.25)] flex items-center justify-center gap-1.5 cursor-pointer hover:scale-[1.02] active:scale-95 border border-emerald-400/20"
+                      >
+                        <Zap size={10} className="text-zinc-950 fill-current animate-pulse" />
+                        <span>{t.levelUpReady}</span>
+                        <span className="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-zinc-950/20 text-white/90">{t.promoteTo} {prog.nextName}</span>
+                      </button>
+                    )}
+
+                    {prog.isReady && !prog.nextLevelVal && (
+                      <div className="mt-1.5 p-2 bg-yellow-500/10 border border-yellow-500/20 rounded-xl flex items-center justify-center gap-1.5 text-yellow-400 text-[10px] font-black uppercase tracking-wider text-center">
+                        <span>🏆</span>
+                        <span>{t.mathLegend}</span>
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
             </div>
 
             <div className="flex flex-col gap-3.5 w-full max-w-sm z-10">
               <button
                 onClick={() => {
                   playButtonSound();
+                  trackEvent('gameStartsSolo');
                   startGame(selectedDifficulty, 'SOLO');
                 }}
                 className="group flex items-center gap-4 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-400 hover:to-orange-500 text-zinc-950 p-4 rounded-2xl transition-all hover:scale-[1.02] active:scale-95 shadow-md hover:shadow-orange-500/20 shadow-lg border border-orange-400/20"
@@ -869,6 +1694,7 @@ export default function App() {
               <button
                 onClick={() => {
                   playButtonSound();
+                  trackEvent('gameStartsDuel');
                   startGame(selectedDifficulty, 'DUEL');
                 }}
                 className="group flex items-center gap-4 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-zinc-950 p-4 rounded-2xl transition-all hover:scale-[1.02] active:scale-95 shadow-md hover:shadow-emerald-500/20 shadow-lg border border-emerald-400/20"
@@ -949,6 +1775,69 @@ export default function App() {
                   <span className="block text-2xl font-extrabold text-emerald-400 tabular-nums drop-shadow-[0_0_8px_rgba(52,211,153,0.25)]">{lifetimeCorrect}</span>
                   <span className="text-[10px] font-extrabold text-white/50 uppercase tracking-widest leading-none">{t.totalCorrect}</span>
                 </div>
+              </div>
+
+              {/* Recent Progress Section */}
+              <div className="w-full border-t border-white/5 mt-4 pt-3 flex flex-col items-center">
+                <span className="text-[10px] font-black uppercase tracking-widest text-zinc-400 mb-2.5">
+                  {t.recentProgress}
+                </span>
+
+                {recentGames.length === 0 ? (
+                  <div className="w-full h-24 bg-white/[0.01] border border-dashed border-white/5 rounded-2xl flex flex-col items-center justify-center text-center p-3">
+                    <Zap size={14} className="text-white/25 mb-1.5 animate-pulse" />
+                    <span className="text-[9px] font-extrabold text-white/35 uppercase tracking-widest">
+                      {t.noRecentGames}
+                    </span>
+                  </div>
+                ) : (
+                  <div className="w-full h-24 mt-1 select-none text-[8px]">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart
+                        data={recentGames}
+                        margin={{ top: 5, right: 10, left: -25, bottom: 0 }}
+                      >
+                        <XAxis 
+                          dataKey="timestamp" 
+                          stroke="#ffffff" 
+                          opacity={0.25} 
+                          fontSize={8} 
+                          tickLine={false} 
+                          axisLine={false}
+                        />
+                        <YAxis 
+                          stroke="#ffffff" 
+                          opacity={0.25} 
+                          fontSize={8} 
+                          tickLine={false} 
+                          axisLine={false}
+                          allowDecimals={false}
+                        />
+                        <Tooltip
+                          contentStyle={{ 
+                            backgroundColor: '#09090b', 
+                            borderColor: 'rgba(255, 255, 255, 0.1)', 
+                            borderRadius: '12px',
+                            fontSize: '9px',
+                            fontWeight: 'bold',
+                            fontFamily: 'monospace'
+                          }}
+                          labelStyle={{ color: '#a1a1aa' }}
+                          itemStyle={{ color: '#34d399', padding: 0 }}
+                          cursor={{ stroke: 'rgba(255, 255, 255, 0.05)', strokeWidth: 1 }}
+                        />
+                        <Line
+                          type="monotone"
+                          dataKey="correctAnswers"
+                          stroke="#34d399"
+                          strokeWidth={2}
+                          dot={{ r: 3, fill: '#34d399', strokeWidth: 0 }}
+                          activeDot={{ r: 5, fill: '#10b981', strokeWidth: 0 }}
+                        />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  </div>
+                )}
               </div>
             </motion.div>
 
@@ -1058,6 +1947,40 @@ export default function App() {
                           </span>
                         </button>
                       ))}
+                    </div>
+
+                    {/* Live Traffic & Activity Analytics Module */}
+                    <div className="mt-6 pt-5 border-t border-white/10">
+                      <h3 className="text-xs font-black uppercase tracking-widest text-zinc-400 mb-3 flex items-center gap-1.5 justify-center">
+                        <Zap size={13} className="text-yellow-400 shrink-0" />
+                        Live Traffic Analytics
+                      </h3>
+                      {analyticsStats ? (
+                        <div className="grid grid-cols-2 gap-2 text-center text-[10px] font-black uppercase tracking-widest bg-black/40 p-3 rounded-2xl border border-white/5">
+                          <div className="bg-zinc-800/40 p-2 rounded-xl flex flex-col justify-between">
+                            <span className="text-zinc-500 text-[8px] mb-1">Page Views</span>
+                            <span className="text-yellow-400 font-mono text-base tabular-nums">{analyticsStats.pageViews ?? 0}</span>
+                          </div>
+                          <div className="bg-zinc-800/40 p-2 rounded-xl flex flex-col justify-between">
+                            <span className="text-zinc-500 text-[8px] mb-1">Play Clicks</span>
+                            <span className="text-yellow-400 font-mono text-base tabular-nums">{analyticsStats.clicksPlayNow ?? 0}</span>
+                          </div>
+                          <div className="bg-zinc-800/40 p-2 rounded-xl flex flex-col justify-between">
+                            <span className="text-zinc-500 text-[8px] mb-1">Solo Arena</span>
+                            <span className="text-orange-400 font-mono text-base tabular-nums">{analyticsStats.gameStartsSolo ?? 0}</span>
+                          </div>
+                          <div className="bg-zinc-800/40 p-2 rounded-xl flex flex-col justify-between">
+                            <span className="text-zinc-500 text-[8px] mb-1">Local Duel</span>
+                            <span className="text-emerald-400 font-mono text-base tabular-nums">{analyticsStats.gameStartsDuel ?? 0}</span>
+                          </div>
+                          <div className="col-span-2 bg-zinc-800/40 p-2 rounded-xl flex items-center justify-between mt-1">
+                            <span className="text-zinc-500 text-[8px]">Social Shares</span>
+                            <span className="text-teal-400 font-mono text-base tabular-nums">{analyticsStats.shares ?? 0}</span>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="text-center text-xs text-white/50 py-3 font-bold">Loading live traffic stats...</div>
+                      )}
                     </div>
                   </motion.div>
                 </motion.div>
@@ -1274,8 +2197,8 @@ export default function App() {
             exit={{ opacity: 0 }}
             className="h-full w-full flex relative"
           >
-            <PlayerZone color="#0f172a" isRotated playerName={t.blueCamp} isShaking={blueShaking} isBlocked={blueBlocked} onAnswer={(v) => handleAnswer(v, true)} lang={t} />
-            <PlayerZone color="#1b0505" playerName={gameMode === 'SOLO' ? t.redAI : t.redCamp} isShaking={redShaking} isAI={gameMode === 'SOLO'} isBlocked={redBlocked} onAnswer={(v) => handleAnswer(v, false)} lang={t} />
+            <PlayerZone color="#0f172a" isRotated playerName={t.blueCamp} isShaking={blueShaking} isBlocked={blueBlocked} onAnswer={(v) => handleAnswer(v, true)} lang={t} isPaused={isPaused} />
+            <PlayerZone color="#1b0505" playerName={gameMode === 'SOLO' ? t.redAI : t.redCamp} isShaking={redShaking} isAI={gameMode === 'SOLO'} isBlocked={redBlocked} onAnswer={(v) => handleAnswer(v, false)} lang={t} isPaused={isPaused} />
 
             {/* Glowing Tug of War Rope Ribbon */}
             <motion.div 
@@ -1299,19 +2222,37 @@ export default function App() {
                 <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-yellow-400/50 to-transparent" />
                 <div className="text-[10px] font-black text-yellow-500/80 uppercase tracking-widest mb-1.5">{t.question}</div>
                 <div className="text-5xl font-extrabold tabular-nums tracking-tighter text-yellow-400 drop-shadow-[0_0_12px_rgba(234,179,8,0.45)]">{currentQuestion.text}</div>
+                
+                {/* Visual Game Timer */}
+                <div className="mt-2 flex items-center justify-center gap-1.5 text-[10px] font-mono font-bold tracking-widest text-[#94a3b8] uppercase select-none">
+                  <span className={`w-1.5 h-1.5 rounded-full bg-emerald-500 ${isPaused ? 'opacity-40 animate-none' : 'animate-pulse shadow-[0_0_6px_rgba(16,185,129,0.5)]'}`} />
+                  <span>{formatTime(gameTime)}</span>
+                </div>
               </motion.div>
 
-              {/* Surrender / Back to Menu Button */}
-              <button
-                onClick={() => {
-                  playButtonSound();
-                  setGameState('MENU');
-                }}
-                className="px-3.5 py-1.5 bg-zinc-950/95 border border-white/10 hover:border-red-500/40 text-white/60 hover:text-white rounded-full text-[10px] font-extrabold uppercase tracking-widest transition-all cursor-pointer shadow-lg active:scale-95 flex items-center gap-1.5 backdrop-blur-md"
-              >
-                <XCircle size={12} className="text-red-500" />
-                <span>{t.quitApp}</span>
-              </button>
+              {/* Game Control Action Row */}
+              <div className="flex gap-2.5">
+                <button
+                  onClick={() => {
+                    playButtonSound();
+                    setIsPaused(true);
+                  }}
+                  className="px-3.5 py-1.5 bg-zinc-950/95 border border-white/10 hover:border-yellow-500/30 text-yellow-500/80 hover:text-yellow-400 rounded-full text-[10px] font-extrabold uppercase tracking-widest transition-all cursor-pointer shadow-lg active:scale-95 flex items-center gap-1.5 backdrop-blur-md animate-fade-in"
+                >
+                  <Pause size={11} className="text-yellow-500" />
+                  <span>{t.pause}</span>
+                </button>
+                <button
+                  onClick={() => {
+                    playButtonSound();
+                    setGameState('MENU');
+                  }}
+                  className="px-3.5 py-1.5 bg-zinc-950/95 border border-white/10 hover:border-red-500/40 text-white/60 hover:text-white rounded-full text-[10px] font-extrabold uppercase tracking-widest transition-all cursor-pointer shadow-lg active:scale-95 flex items-center gap-1.5 backdrop-blur-md"
+                >
+                  <XCircle size={11} className="text-red-500" />
+                  <span>{t.quitApp}</span>
+                </button>
+              </div>
             </div>
 
             <div className="absolute bottom-0 left-0 w-full h-2 bg-black/40 z-40 font-mono">
@@ -1353,6 +2294,36 @@ export default function App() {
                 <div className="text-3xl font-black text-white">{stats.totalQuestions > 0 ? Math.round((stats.correctAnswers / stats.totalQuestions) * 100) : 0}%</div>
               </div>
             </div>
+
+            {/* Level up progress indicator in the GAMEOVER screen */}
+            {(() => {
+              const prog = getDifficultyProgression(difficulty);
+              return (
+                <div className="w-full max-w-sm mb-6 bg-white/[0.03] border border-white/10 rounded-2xl p-4 text-left backdrop-blur-md shadow-lg">
+                  <div className="flex justify-between items-center text-[10px] uppercase tracking-widest font-extrabold text-white/50 mb-2">
+                    <span>{t.levelUpProgress}</span>
+                    <span className="text-yellow-400 font-black">{prog.wins} / {prog.targetWins} {t.winsLabel}</span>
+                  </div>
+
+                  <div className="w-full h-2 bg-black/40 rounded-full overflow-hidden border border-white/5 relative mb-2">
+                    <motion.div 
+                      initial={{ width: 0 }}
+                      animate={{ width: `${prog.winsProgress}%` }}
+                      transition={{ duration: 0.5, ease: "easeOut" }}
+                      className={`h-full rounded-full ${prog.isReady ? 'bg-gradient-to-r from-emerald-450 to-green-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.5)]' : 'bg-gradient-to-r from-yellow-400 to-amber-500'}`}
+                    />
+                  </div>
+
+                  <div className="flex justify-between items-center text-[9px] font-bold text-white/40 uppercase tracking-wider">
+                    <span>
+                      {t.winRateLabel} <span className={prog.winRate >= prog.minRate ? 'text-emerald-400' : 'text-yellow-400/85'}>{prog.winRate}%</span>
+                      <span className="text-[8px] lowercase font-normal ml-1">({t.winsLabel.toLowerCase()}: {prog.wins}/{prog.total})</span>
+                    </span>
+                    <span>Min: {prog.minRate}%</span>
+                  </div>
+                </div>
+              );
+            })()}
 
             <div className="flex flex-col sm:flex-row gap-4 w-full max-w-sm">
               <button 
